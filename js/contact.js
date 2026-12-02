@@ -1,27 +1,36 @@
-const pageForm = document.querySelector(".chairman-contact-form");
+const contactForm = document.querySelector(".chairman-contact-form");
 const formError = document.querySelector(".form-error");
 
-pageForm.addEventListener("submit", (event) => {
+contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+
   formError.textContent = "";
-  const fullName = pageForm.elements["fullName"].value;
-  const email = pageForm.elements["email"].value;
-  const message = pageForm.elements["message"].value;
-  const phone = pageForm.elements["phone"].value;
-  const subject = pageForm.elements["subject"].value;
-  if (!fullName.trim()) {
-    formError.textContent = "please enter your full name";
-    return;
+
+  const formData = new FormData(contactForm);
+
+  const contactInfo = Object.fromEntries(formData.entries());
+
+  try {
+    const response = await fetch("http://localhost:2000/api/contact/send", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(contactInfo),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Could not submit your message");
+    }
+
+    alert("Your message has been submitted successfully!");
+
+    contactForm.reset();
+  } catch (error) {
+    console.error("Contact form error:", error);
+    formError.textContent =
+      error.message || "Something went wrong. Please try again.";
   }
-  if (!message.trim()) {
-    formError.textContent = "Please enter your message.";
-    return;
-  }
-  if (subject === "") {
-    formError.textContent = "Please select a subject.";
-    return;
-  }
-  formError.textContent = "Your message has been submitted successfully!";
-  pageForm.reset();
-  console.log(fullName, email, message, phone);
 });

@@ -183,3 +183,28 @@
     font-size: 13px;
   }
 }
+.gallery-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.gallery-pagination button {
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #333;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.gallery-pagination button:hover,
+.gallery-pagination button.active {
+  background: #1b305e;
+  color: #fff;
+  border-color: #1c0d61;
+}

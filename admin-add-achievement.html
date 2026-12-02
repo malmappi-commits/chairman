@@ -130,7 +130,7 @@
 
           <div class="form-layout">
             <!-- FORM -->
-            <form class="achievement-form">
+            <form class="achievement-form" id="achievement-form">
               <div class="form-section">
                 <div class="form-section-heading">
                   <h2>Achievement Details</h2>
@@ -158,11 +158,12 @@
 
                     <select id="achievement-category" required>
                       <option value="">Select category</option>
-                      <option>Infrastructure</option>
-                      <option>Education</option>
-                      <option>Healthcare</option>
-                      <option>Community Development</option>
-                      <option>Other</option>
+                      <option value="Infrastructure">Infrastructure</option>
+                      <option value="Education">Education</option>
+                      <option value="Health">Health</option>
+                      <option value="Community Development">
+                        Community Development
+                      </option>
                     </select>
                   </div>
 
@@ -190,23 +191,17 @@
               </div>
 
               <!-- IMAGE SECTION -->
-              <div class="form-section">
-                <div class="form-section-heading">
-                  <h2>Achievement Image</h2>
-                  <p>Add an image to accompany this achievement.</p>
-                </div>
+              <div class="form-group">
+                <label for="achievement-image">Achievement Image</label>
 
-                <div class="form-group">
-                  <label for="achievement-image"> Image URL </label>
+                <input
+                  type="file"
+                  id="achievement-image"
+                  name="image"
+                  accept="image/png, image/jpeg, image/webp"
+                />
 
-                  <input
-                    type="url"
-                    id="achievement-image"
-                    placeholder="https://example.com/image.jpg"
-                  />
-
-                  <small> Provide a publicly accessible image URL. </small>
-                </div>
+                <small>Select a JPG, PNG or WEBP image.</small>
               </div>
 
               <!-- PUBLISHING -->
@@ -220,8 +215,8 @@
                   <label for="achievement-status"> Publication Status </label>
 
                   <select id="achievement-status">
-                    <option value="draft">Save as Draft</option>
-                    <option value="published">Publish Immediately</option>
+                    <option value="Draft">Save as Draft</option>
+                    <option value="Published">Publish Immediately</option>
                   </select>
                 </div>
               </div>
@@ -292,5 +287,6 @@
         </section>
       </main>
     </div>
+    <script type="module" src="adminjs/admin-add-achievement.js"></script>
   </body>
 </html>

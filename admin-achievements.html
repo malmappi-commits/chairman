@@ -137,8 +137,8 @@
 
             <div>
               <span>Total Achievements</span>
-              <h2>--</h2>
-              <p>Published achievements</p>
+              <h2 id="total-achievements">0</h2>
+              <p id="published-achievements">0 published achievements</p>
             </div>
           </div>
 
@@ -152,135 +152,24 @@
 
               <div class="achievement-filter">
                 <i class="fa-solid fa-filter"></i>
-                <select>
+                <select id="achievement-filter">
                   <option value="">All Categories</option>
-                  <option value="infrastructure">Infrastructure</option>
-                  <option value="education">Education</option>
-                  <option value="health">Health</option>
-                  <option value="community">Community Development</option>
+                  <option value="Infrastructure">Infrastructure</option>
+                  <option value="Education">Education</option>
+                  <option value="Health">Health</option>
+                  <option value="Community Development">
+                    Community Development
+                  </option>
                 </select>
               </div>
             </div>
 
             <!-- ACHIEVEMENT LIST -->
-            <div class="achievement-list">
-              <!-- SAMPLE ACHIEVEMENT -->
-              <article class="achievement-card">
-                <div class="achievement-icon">
-                  <i class="fa-solid fa-road"></i>
-                </div>
-
-                <div class="achievement-details">
-                  <span class="achievement-category">Infrastructure</span>
-                  <h3>Road Construction and Rehabilitation</h3>
-                  <p>
-                    Improvement of road networks to enhance transportation and
-                    accessibility within the community.
-                  </p>
-
-                  <div class="achievement-meta">
-                    <span>
-                      <i class="fa-regular fa-calendar"></i>
-                      2026
-                    </span>
-
-                    <span class="published-status">
-                      <i class="fa-solid fa-circle"></i>
-                      Published
-                    </span>
-                  </div>
-                </div>
-
-                <div class="achievement-actions">
-                  <button title="Edit">
-                    <i class="fa-regular fa-pen-to-square"></i>
-                  </button>
-
-                  <button title="Delete" class="delete-btn">
-                    <i class="fa-regular fa-trash-can"></i>
-                  </button>
-                </div>
-              </article>
-
-              <!-- SAMPLE ACHIEVEMENT -->
-              <article class="achievement-card">
-                <div class="achievement-icon">
-                  <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-
-                <div class="achievement-details">
-                  <span class="achievement-category">Education</span>
-                  <h3>Educational Support Programme</h3>
-                  <p>
-                    Initiatives aimed at supporting students and improving
-                    access to educational opportunities.
-                  </p>
-
-                  <div class="achievement-meta">
-                    <span>
-                      <i class="fa-regular fa-calendar"></i>
-                      2026
-                    </span>
-
-                    <span class="published-status">
-                      <i class="fa-solid fa-circle"></i>
-                      Published
-                    </span>
-                  </div>
-                </div>
-
-                <div class="achievement-actions">
-                  <button title="Edit">
-                    <i class="fa-regular fa-pen-to-square"></i>
-                  </button>
-
-                  <button title="Delete" class="delete-btn">
-                    <i class="fa-regular fa-trash-can"></i>
-                  </button>
-                </div>
-              </article>
-
-              <!-- SAMPLE ACHIEVEMENT -->
-              <article class="achievement-card">
-                <div class="achievement-icon">
-                  <i class="fa-solid fa-heart-pulse"></i>
-                </div>
-
-                <div class="achievement-details">
-                  <span class="achievement-category">Healthcare</span>
-                  <h3>Community Health Outreach</h3>
-                  <p>
-                    Community-focused healthcare initiatives designed to improve
-                    access to basic health services.
-                  </p>
-
-                  <div class="achievement-meta">
-                    <span>
-                      <i class="fa-regular fa-calendar"></i>
-                      2026
-                    </span>
-
-                    <span class="draft-status">
-                      <i class="fa-solid fa-circle"></i>
-                      Draft
-                    </span>
-                  </div>
-                </div>
-
-                <div class="achievement-actions">
-                  <button title="Edit">
-                    <i class="fa-regular fa-pen-to-square"></i>
-                  </button>
-
-                  <button title="Delete" class="delete-btn">
-                    <i class="fa-regular fa-trash-can"></i>
-                  </button>
-                </div>
-              </article>
-            </div>
+            <div class="achievement-list" id="achievement-list"></div>
           </section>
         </section>
       </main>
     </div>
+    <script type="module" src="adminjs/admin-achievements.js"></script>
   </body>
 </html>
