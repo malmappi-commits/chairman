@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script type="module" src="adminjs/admin-protect.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>News & Articles | Chairman's Office</title>
@@ -55,6 +56,10 @@
           <a href="admin-achievements.html" class="nav-link">
             <i class="fa-solid fa-award"></i>
             <span>Achievements</span>
+          </a>
+          <a href="admin-messages.html" class="nav-link">
+            <i class="fa-solid fa-message"></i>
+            <span>Messages</span>
           </a>
         </nav>
 
@@ -191,22 +196,15 @@
             </div>
 
             <!-- PAGINATION PLACEHOLDER -->
-            <div class="pagination">
-              <p>Showing articles</p>
-
-              <div>
-                <button type="button" disabled>
-                  <i class="fa-solid fa-chevron-left"></i>
-                </button>
-
-                <button type="button" disabled>
-                  <i class="fa-solid fa-chevron-right"></i>
-                </button>
-              </div>
+            <div class="pagination" id="article-pagination">
+              <p id="pagination-info">Showing articles</p>
+              <div id="pagination-buttons"></div>
             </div>
           </div>
         </section>
       </main>
     </div>
+    <script src="adminjs/admin-news.js"></script>
+    <script src="adminjs/admin-logout.js"></script>
   </body>
 </html>

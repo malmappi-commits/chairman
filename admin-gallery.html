@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script type="module" src="adminjs/admin-protect.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -57,6 +58,10 @@
           <a href="admin-achievements.html" class="nav-link">
             <i class="fa-solid fa-award"></i>
             <span>Achievements</span>
+          </a>
+          <a href="admin-messages.html" class="nav-link">
+            <i class="fa-solid fa-message"></i>
+            <span>Messages</span>
           </a>
         </nav>
 
@@ -171,98 +176,15 @@
             <div class="gallery-grid" id="gallery-grid">
               <!-- SAMPLE IMAGE CARD -->
 
-              <article class="gallery-card">
-                <div class="image-wrapper">
-                  <img src="owsnm" alt="Official meeting" />
-
-                  <span class="image-category">Meetings</span>
-                </div>
-
-                <div class="image-details">
-                  <h3>Official Stakeholder Meeting</h3>
-
-                  <p>
-                    <i class="fa-regular fa-calendar"></i>
-                    20 November 2026
-                  </p>
-
-                  <div class="image-actions">
-                    <button type="button" class="edit-btn">
-                      <i class="fa-solid fa-pen"></i>
-                      Edit
-                    </button>
-
-                    <button type="button" class="delete-btn">
-                      <i class="fa-regular fa-trash-can"></i>
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="gallery-card">
-                <div class="image-wrapper">
-                  <img src="ssss0" alt="Community gathering" />
-
-                  <span class="image-category">Community Activities</span>
-                </div>
-
-                <div class="image-details">
-                  <h3>Community Engagement</h3>
-
-                  <p>
-                    <i class="fa-regular fa-calendar"></i>
-                    15 November 2026
-                  </p>
-
-                  <div class="image-actions">
-                    <button type="button" class="edit-btn">
-                      <i class="fa-solid fa-pen"></i>
-                      Edit
-                    </button>
-
-                    <button type="button" class="delete-btn">
-                      <i class="fa-regular fa-trash-can"></i>
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="gallery-card">
-                <div class="image-wrapper">
-                  <img src="https://images.unsp" alt="Development project" />
-
-                  <span class="image-category">Projects</span>
-                </div>
-
-                <div class="image-details">
-                  <h3>Development Project Inspection</h3>
-
-                  <p>
-                    <i class="fa-regular fa-calendar"></i>
-                    10 November 2026
-                  </p>
-
-                  <div class="image-actions">
-                    <button type="button" class="edit-btn">
-                      <i class="fa-solid fa-pen"></i>
-                      Edit
-                    </button>
-
-                    <button type="button" class="delete-btn">
-                      <i class="fa-regular fa-trash-can"></i>
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              </article>
+              <div id="gallery-grid" class="gallery-grid">
+                <p>Loading photographs...</p>
+              </div>
 
               <!-- Replace these sample cards with API data later -->
             </div>
 
             <!-- EMPTY STATE -->
-            <div class="empty-gallery" hidden>
+            <div class="empty-gallery" id="empty-gallery" hidden>
               <i class="fa-regular fa-images"></i>
 
               <h3>No photographs found</h3>
@@ -275,7 +197,7 @@
             </div>
 
             <!-- PAGINATION -->
-            <div class="gallery-pagination">
+            <div class="gallery-pagination" id="gallery-pagination">
               <p>Gallery photographs</p>
 
               <div>
@@ -292,5 +214,6 @@
         </section>
       </main>
     </div>
+    <script type="module" src="adminjs/admin-gallery.js"></script>
   </body>
 </html>

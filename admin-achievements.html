@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script type="module" src="adminjs/admin-protect.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Achievements | Admin Dashboard</title>
@@ -62,7 +63,10 @@
             <i class="fa-solid fa-users-gear"></i>
             <span>Administrators</span>
           </a>
-
+          <a href="admin-messages.html" class="nav-link">
+            <i class="fa-solid fa-message"></i>
+            <span>Messages</span>
+          </a>
           <span class="nav-heading other-heading">OTHER</span>
 
           <a href="index.html" class="nav-link">
@@ -171,5 +175,6 @@
       </main>
     </div>
     <script type="module" src="adminjs/admin-achievements.js"></script>
+    <script src="adminjs/admin-logout.js"></script>
   </body>
 </html>
