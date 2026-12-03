@@ -1,10 +1,18 @@
 import express from "express";
-import uploadImage from "../controller/imageController.js";
-import confirmAdmin from "../middleware/authMiddleware.js";
-import { authorizeAdmin } from "../middleware/authMiddleware.js";
+
+import uploadImage, {
+  getImage,
+  updateImage,
+  deleteImage,
+} from "../controller/imageController.js";
+
+import confirmAdmin, { authorizeAdmin } from "../middleware/authMiddleware.js";
+
 import upload from "../middleware/galleryUploads.js";
-import { getImage } from "../controller/imageController.js";
+
 const galleryRouter = express.Router();
+
+// UPLOAD IMAGE
 galleryRouter.post(
   "/uploadimage",
   confirmAdmin,
@@ -12,5 +20,25 @@ galleryRouter.post(
   upload.single("image"),
   uploadImage,
 );
+
+// GET ALL IMAGES
 galleryRouter.get("/getimage", getImage);
+
+// UPDATE IMAGE
+galleryRouter.patch(
+  "/updateimage/:id",
+  confirmAdmin,
+  authorizeAdmin,
+  upload.single("image"),
+  updateImage,
+);
+
+// DELETE IMAGE
+galleryRouter.delete(
+  "/deleteimage/:id",
+  confirmAdmin,
+  authorizeAdmin,
+  deleteImage,
+);
+
 export default galleryRouter;

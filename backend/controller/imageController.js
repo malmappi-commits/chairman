@@ -1,4 +1,22 @@
+import cloudinary from "../configs/cloudinary.js";
 import Gallery from "../models/gallery.js";
+function getCloudinaryPublicId(imageUrl) {
+  const pathname = new URL(imageUrl).pathname;
+  const uploadPath = "/upload/";
+  const uploadIndex = pathname.indexOf(uploadPath);
+
+  if (uploadIndex === -1) {
+    throw new Error("Invalid Cloudinary image URL");
+  }
+
+  let publicId = pathname.slice(uploadIndex + uploadPath.length);
+
+  // Remove Cloudinary version number, if present
+  publicId = publicId.replace(/^v\d+\//, "");
+
+  // Remove the file extension
+  return publicId.replace(/\.[^/.]+$/, "");
+}
 async function uploadImage(req, res) {
   try {
     const info = req.body;
@@ -20,5 +38,69 @@ export async function getImage(req, res) {
     return res.status(200).json({ imageInfo });
   } catch (error) {
     return res.status(400).json({ message: "could not get post" });
+  }
+}
+
+export async function updateImage(req, res) {
+  try {
+    const existingImage = await Gallery.findById(req.params.id);
+
+    if (!existingImage) {
+      return res.status(404).json({ message: "Image not found" });
+    }
+
+    const updates = { ...req.body };
+
+    if (req.file) {
+      updates.image = req.file.path;
+    }
+
+    const updatedImage = await Gallery.findByIdAndUpdate(
+      req.params.id,
+      updates,
+      { returnDocument: "after", runValidators: true },
+    );
+
+    // Delete the previous Cloudinary image if a replacement was uploaded
+    if (req.file && existingImage.image) {
+      try {
+        const oldPublicId = getCloudinaryPublicId(existingImage.image);
+        await cloudinary.uploader.destroy(oldPublicId);
+      } catch (cloudinaryError) {
+        console.error("Old image cleanup error:", cloudinaryError);
+      }
+    }
+
+    return res.status(200).json({
+      message: "Image updated successfully",
+      updatedImage,
+    });
+  } catch (error) {
+    console.error("Gallery update error:", error);
+    return res.status(500).json({ message: error.message });
+  }
+}
+
+export async function deleteImage(req, res) {
+  try {
+    const image = await Gallery.findById(req.params.id);
+
+    if (!image) {
+      return res.status(404).json({ message: "Image not found" });
+    }
+
+    // Delete the actual image from Cloudinary
+    const publicId = getCloudinaryPublicId(image.image);
+    await cloudinary.uploader.destroy(publicId);
+
+    // Delete its MongoDB record
+    await Gallery.findByIdAndDelete(req.params.id);
+
+    return res.status(200).json({
+      message: "Photograph deleted successfully",
+    });
+  } catch (error) {
+    console.error("Gallery delete error:", error);
+    return res.status(500).json({ message: error.message });
   }
 }
