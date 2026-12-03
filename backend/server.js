@@ -19,8 +19,11 @@ const startServer = async () => {
   app.use("/api/gallery", galleryRouter);
   app.use("/api/achievements", achievementRouter);
   app.use("/api/contact", contactRouter);
-  app.listen(2000, () => {
-    console.log("server is listening on port 2000");
+
+  const PORT = process.env.PORT || 2000;
+
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`server is listening on port ${PORT}`);
   });
 };
 startServer();
