@@ -7,7 +7,9 @@ let achievements = [];
 
 async function getAchievements() {
   try {
-    const response = await fetch("http://localhost:2000/api/achievements/get");
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/achievements/get",
+    );
 
     const result = await response.json();
 
@@ -107,7 +109,7 @@ achievementList.addEventListener("click", async (event) => {
 
   try {
     const response = await fetch(
-      `http://localhost:2000/api/achievements/delete/${id}`,
+      `https://chairman-backend.onrender.com/api/achievements/delete/${id}`,
       {
         method: "DELETE",
         headers: {

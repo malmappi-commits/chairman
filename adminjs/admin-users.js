@@ -12,11 +12,14 @@ const token = localStorage.getItem("adminToken");
 // GET ADMINISTRATORS
 async function getAdmins() {
   try {
-    const response = await fetch("http://localhost:2000/api/auth/admins", {
-      headers: {
-        Authorization: `Bearer ${token}`,
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/auth/admins",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       },
-    });
+    );
 
     const result = await response.json();
 
@@ -114,7 +117,7 @@ adminList.addEventListener("click", async (event) => {
 
   try {
     const response = await fetch(
-      `http://localhost:2000/api/auth/admins/${id}/status`,
+      `https://chairman-backend.onrender.com/api/auth/admins/${id}/status`,
       {
         method: "PATCH",
         headers: {

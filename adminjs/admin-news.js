@@ -15,7 +15,9 @@ const articlesPerPage = 8;
 // FETCH ARTICLES
 async function getArticles() {
   try {
-    const response = await fetch("http://localhost:2000/api/news/get");
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/news/get",
+    );
     const result = await response.json();
 
     if (!response.ok) {
@@ -179,7 +181,7 @@ articlesTable.addEventListener("click", async (e) => {
 
     try {
       const response = await fetch(
-        `http://localhost:2000/api/news/delete/${articleId}`,
+        `https://chairman-backend.onrender.com/api/news/delete/${articleId}`,
         {
           method: "DELETE",
           headers: {

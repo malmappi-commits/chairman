@@ -2,7 +2,9 @@ const newsFilter = document.querySelectorAll(".news-filter");
 
 const newsGrid = document.querySelector(".news-grid");
 async function fetchNews() {
-  const response = await fetch("http://localhost:2000/api/news/get");
+  const response = await fetch(
+    "https://chairman-backend.onrender.com/api/news/get",
+  );
   const result = await response.json();
   const articles = result.retrevedInfo;
   newsGrid.innerHTML = "";

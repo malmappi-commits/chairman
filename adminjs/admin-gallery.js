@@ -11,7 +11,9 @@ const imagesPerPage = 9;
 
 async function getGallery() {
   try {
-    const response = await fetch("http://localhost:2000/api/gallery/getimage");
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/gallery/getimage",
+    );
 
     const result = await response.json();
 
@@ -183,7 +185,7 @@ galleryGrid.addEventListener("click", async (event) => {
 async function deleteImage(id) {
   try {
     const response = await fetch(
-      `http://localhost:2000/api/gallery/deleteimage/${id}`,
+      `https://chairman-backend.onrender.com/api/gallery/deleteimage/${id}`,
       {
         method: "DELETE",
         headers: {

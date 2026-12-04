@@ -4,14 +4,17 @@ articleForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const formData = new FormData(articleForm);
   try {
-    const response = await fetch("http://localhost:2000/api/news/post", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${adminToken}`,
-      },
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/news/post",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${adminToken}`,
+        },
 
-      body: formData,
-    });
+        body: formData,
+      },
+    );
     if (!response.ok) {
       throw new Error("Could not publish article");
     }

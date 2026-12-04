@@ -5,12 +5,15 @@ if (!token) {
 
 async function confirmToken() {
   try {
-    const response = await fetch("http://localhost:2000/api/auth/me", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/auth/me",
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       },
-    });
+    );
     if (!response.ok) {
       throw new Error("invalid token");
     }

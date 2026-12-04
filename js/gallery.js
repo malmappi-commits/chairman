@@ -5,7 +5,9 @@ const imagesPerPage = 9;
 let galleryImage = [];
 let activeCategory = "all";
 async function getImage() {
-  const info = await fetch("http://localhost:2000/api/gallery/getimage");
+  const info = await fetch(
+    "https://chairman-backend.onrender.com/api/gallery/getimage",
+  );
   const response = await info.json();
   console.log(response);
   const result = response.imageInfo;

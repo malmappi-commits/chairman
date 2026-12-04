@@ -8,7 +8,7 @@ if (achievementId) {
 async function loadAchievement() {
   try {
     const response = await fetch(
-      `http://localhost:2000/api/achievements/${achievementId}`,
+      `https://chairman-backend.onrender.com/api/achievements/${achievementId}`,
     );
 
     const result = await response.json();
@@ -62,8 +62,8 @@ achievementForm.addEventListener("submit", async (event) => {
 
   try {
     const url = achievementId
-      ? `http://localhost:2000/api/achievements/update/${achievementId}`
-      : "http://localhost:2000/api/achievements/create";
+      ? `https://chairman-backend.onrender.com/api/achievements/update/${achievementId}`
+      : "https://chairman-backend.onrender.com/api/achievements/create";
 
     const response = await fetch(url, {
       method: achievementId ? "PATCH" : "POST",

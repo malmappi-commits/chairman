@@ -8,7 +8,9 @@ const articleImage = document.querySelector(".featured-image");
 const articleExcerpt = document.querySelector(".article-excerpt");
 const articleContent = document.querySelector(".article-content");
 async function fetchSingleNews() {
-  const getNews = await fetch(`http://localhost:2000/api/news/${articleId}`);
+  const getNews = await fetch(
+    `https://chairman-backend.onrender.com/api/news/${articleId}`,
+  );
   if (!getNews.ok) {
     console.log("Could not retrieve article");
     return;

@@ -21,7 +21,9 @@ if (imageId) {
 
 async function loadImage() {
   try {
-    const response = await fetch(`http://localhost:2000/api/gallery/getimage`);
+    const response = await fetch(
+      `https://chairman-backend.onrender.com/api/gallery/getimage`,
+    );
 
     const result = await response.json();
 
@@ -98,8 +100,8 @@ imageForm.addEventListener("submit", async (e) => {
     const formInfo = new FormData(imageForm);
 
     const url = imageId
-      ? `http://localhost:2000/api/gallery/updateimage/${imageId}`
-      : "http://localhost:2000/api/gallery/uploadimage";
+      ? `https://chairman-backend.onrender.com/api/gallery/updateimage/${imageId}`
+      : "https://chairman-backend.onrender.com/api/gallery/uploadimage";
 
     const response = await fetch(url, {
       method: imageId ? "PATCH" : "POST",

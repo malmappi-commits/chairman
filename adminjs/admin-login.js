@@ -4,13 +4,16 @@ loginForm.addEventListener("submit", async (event) => {
   const formData = new FormData(loginForm);
   const loginData = Object.fromEntries(formData);
   try {
-    const response = await fetch("http://localhost:2000/api/auth/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/auth/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(loginData),
       },
-      body: JSON.stringify(loginData),
-    });
+    );
     if (!response.ok) {
       throw new Error("could not login");
     }

@@ -7,7 +7,9 @@ const totalPublished = document.getElementById("total-published");
 // GET NEWS
 async function getDashboardNews() {
   try {
-    const response = await fetch("http://localhost:2000/api/news/get");
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/news/get",
+    );
     const result = await response.json();
 
     if (!response.ok) throw new Error("Could not load news");
@@ -52,7 +54,9 @@ async function getDashboardNews() {
 // GET GALLERY
 async function getDashboardGallery() {
   try {
-    const response = await fetch("http://localhost:2000/api/gallery/getimage");
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/gallery/getimage",
+    );
     const result = await response.json();
 
     if (!response.ok) throw new Error("Could not load gallery");
@@ -68,7 +72,9 @@ async function getDashboardGallery() {
 // GET ACHIEVEMENTS
 async function getDashboardAchievements() {
   try {
-    const response = await fetch("http://localhost:2000/api/achievements/get");
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/achievements/get",
+    );
     const result = await response.json();
 
     if (!response.ok) throw new Error("Could not load achievements");

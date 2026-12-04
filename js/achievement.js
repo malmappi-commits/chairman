@@ -2,7 +2,9 @@ const achievementGrid = document.getElementById("achievement-grid");
 
 async function getPublicAchievements() {
   try {
-    const response = await fetch("http://localhost:2000/api/achievements/get");
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/achievements/get",
+    );
 
     const result = await response.json();
 

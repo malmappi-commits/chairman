@@ -11,13 +11,16 @@ contactForm.addEventListener("submit", async (event) => {
   const contactInfo = Object.fromEntries(formData.entries());
 
   try {
-    const response = await fetch("http://localhost:2000/api/contact/send", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/contact/send",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(contactInfo),
       },
-      body: JSON.stringify(contactInfo),
-    });
+    );
 
     const result = await response.json();
 

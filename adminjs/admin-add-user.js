@@ -21,20 +21,23 @@ userForm.addEventListener("submit", async (event) => {
   }
 
   try {
-    const response = await fetch("http://localhost:2000/api/auth/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/auth/register",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          password,
+          role,
+          isActive,
+        }),
       },
-      body: JSON.stringify({
-        name,
-        email,
-        password,
-        role,
-        isActive,
-      }),
-    });
+    );
 
     const result = await response.json();
 

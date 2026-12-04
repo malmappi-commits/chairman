@@ -4,11 +4,14 @@ const unreadMessages = document.getElementById("unread-messages");
 
 async function getMessages() {
   try {
-    const response = await fetch("http://localhost:2000/api/contact/get", {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+    const response = await fetch(
+      "https://chairman-backend.onrender.com/api/contact/get",
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+        },
       },
-    });
+    );
 
     const result = await response.json();
 
@@ -90,7 +93,7 @@ messageList.addEventListener("click", async (event) => {
 async function updateMessageStatus(id) {
   try {
     const response = await fetch(
-      `http://localhost:2000/api/contact/read/${id}`,
+      `https://chairman-backend.onrender.com/api/contact/read/${id}`,
       {
         method: "PATCH",
         headers: {
@@ -112,7 +115,7 @@ async function updateMessageStatus(id) {
 async function deleteMessage(id) {
   try {
     const response = await fetch(
-      `http://localhost:2000/api/contact/delete/${id}`,
+      `https://chairman-backend.onrender.com/api/contact/delete/${id}`,
       {
         method: "DELETE",
         headers: {
