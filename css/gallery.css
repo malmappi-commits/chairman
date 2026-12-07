@@ -1,7 +1,13 @@
 /* GALLERY HERO */
 
 .gallery-hero {
-  background: var(--primary);
+  background:
+    linear-gradient(rgba(0, 35, 85, 0.65), rgba(0, 35, 85, 0.65)),
+    url("../images/development-project.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   padding: 100px 0;
   text-align: center;
 }
