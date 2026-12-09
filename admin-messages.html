@@ -25,21 +25,21 @@
       <!-- SIDEBAR -->
       <aside class="sidebar">
         <div class="sidebar-brand">
-          <div class="brand-icon">
-            <i class="fa-solid fa-landmark"></i>
-          </div>
+          <div class="brand-mark">CO</div>
 
           <div>
             <h2>Chairman's Office</h2>
-            <span>Administration</span>
+            <p>Administration</p>
           </div>
         </div>
 
-        <nav class="sidebar-nav">
-          <span class="nav-heading">MAIN MENU</span>
+        <div class="sidebar-divider"></div>
 
+        <p class="sidebar-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
           <a href="admin.html" class="nav-link">
-            <i class="fa-solid fa-border-all"></i>
+            <i class="fa-solid fa-house"></i>
             <span>Dashboard</span>
           </a>
 
@@ -57,7 +57,6 @@
             <i class="fa-solid fa-award"></i>
             <span>Achievements</span>
           </a>
-
           <a href="admin-users.html" class="nav-link">
             <i class="fa-solid fa-users-gear"></i>
             <span>Administrators</span>
@@ -66,51 +65,47 @@
             <i class="fa-solid fa-message"></i>
             <span>Messages</span>
           </a>
-          <span class="nav-heading other-heading">OTHER</span>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-heading">ACCOUNT</p>
+
+        <nav class="sidebar-nav">
+          <a href="admin-users.html" class="nav-link">
+            <i class="fa-solid fa-users"></i>
+            <span>Administrators</span>
+          </a>
 
           <a href="index.html" class="nav-link">
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
             <span>View Website</span>
           </a>
-
-          <a href="#" class="nav-link logout-link">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>Logout</span>
-          </a>
         </nav>
 
-        <div class="sidebar-footer">
-          <div class="admin-avatar">AD</div>
-
-          <div class="admin-info">
-            <h4>Administrator</h4>
-            <span>Admin Account</span>
-          </div>
-
-          <i class="fa-solid fa-ellipsis-vertical"></i>
-        </div>
+        <a href="#" class="nav-link logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
       </aside>
 
       <!-- MAIN CONTENT -->
       <main class="main-content">
         <!-- TOPBAR -->
         <header class="topbar">
-          <div class="breadcrumb">
-            <span>Administration</span>
-            <i class="fa-solid fa-chevron-right"></i>
-            <strong>Achievements</strong>
+          <div>
+            <p class="topbar-label">CHAIRMAN'S OFFICE</p>
+            <h2>Achievements</h2>
           </div>
 
-          <div class="topbar-right">
-            <button class="notification-btn">
-              <i class="fa-regular fa-bell"></i>
-              <span></span>
-            </button>
+          <div class="admin-profile">
+            <div class="profile-icon">
+              <i class="fa-solid fa-user"></i>
+            </div>
 
-            <div class="topbar-profile">
-              <div class="profile-avatar">AD</div>
-              <span>Administrator</span>
-              <i class="fa-solid fa-chevron-down"></i>
+            <div class="profile-details">
+              <h4>Administrator</h4>
+              <p>Admin Account</p>
             </div>
           </div>
         </header>
