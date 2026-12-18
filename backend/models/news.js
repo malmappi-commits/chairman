@@ -11,8 +11,14 @@ const newsSchema = mongoose.Schema(
       required: true,
     },
     image: {
-      type: String,
+      type: [String],
       required: true,
+      validate: {
+        validator: function (images) {
+          return images.length >= 1 && images.length <= 4;
+        },
+        message: "An article must have between 1 and 4 images",
+      },
     },
     excerpt: {
       type: String,

@@ -91,7 +91,7 @@ function displayArticles() {
       row.innerHTML = `
         <td>
           <div class="article-info">
-            <img src="${article.image}" alt="">
+            <img src="${article.image[0]}" alt="">
             <span>${article.title}</span>
           </div>
         </td>

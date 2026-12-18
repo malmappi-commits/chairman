@@ -33,13 +33,15 @@ export async function createNews(req, res) {
   try {
     const info = req.body;
 
-    if (!req.file) {
-      return res.status(400).json({ message: "Image is required" });
+    if (req.files.length < 1 || req.files.length > 4) {
+      return res
+        .status(400)
+        .json({ message: "Between 1 and 4 images are required" });
     }
 
     const infoImage = {
       ...info,
-      image: req.file.path,
+      image: req.files.map((file) => file.path),
     };
 
     const CreatedInfo = await News.create(infoImage);
@@ -88,8 +90,8 @@ export async function updateNews(req, res) {
 
     const updates = { ...req.body };
 
-    if (req.file) {
-      updates.image = req.file.path;
+    if (req.files && req.files.length > 0 && existingNews.image) {
+      updates.image = req.files.map((file) => file.path);
     }
 
     const updatedNews = await News.findByIdAndUpdate(req.params.id, updates, {
@@ -98,14 +100,16 @@ export async function updateNews(req, res) {
     });
 
     // Clean up old image only if a replacement was uploaded
-    if (req.file && existingNews.image) {
-      const oldPublicId = getCloudinaryPublicId(existingNews.image);
+    if (req.files && existingNews.image) {
+      for (const imageUrl of existingNews.image) {
+        const oldPublicId = getCloudinaryPublicId(imageUrl);
 
-      if (oldPublicId) {
-        try {
-          await cloudinary.uploader.destroy(oldPublicId);
-        } catch (error) {
-          console.error("Old news image cleanup error:", error);
+        if (oldPublicId) {
+          try {
+            await cloudinary.uploader.destroy(oldPublicId);
+          } catch (error) {
+            console.error("Old news image cleanup error:", error);
+          }
         }
       }
     }
@@ -131,10 +135,11 @@ export async function deleteNews(req, res) {
     }
 
     // Delete from Cloudinary only if it is a Cloudinary image
-    const publicId = getCloudinaryPublicId(article.image);
-
-    if (publicId) {
-      await cloudinary.uploader.destroy(publicId);
+    for (const imageUrl of article.image) {
+      const publicId = getCloudinaryPublicId(imageUrl);
+      if (publicId) {
+        await cloudinary.uploader.destroy(publicId);
+      }
     }
 
     // Delete article from MongoDB

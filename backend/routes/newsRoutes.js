@@ -18,7 +18,7 @@ newsRouter.post(
   "/post",
   confirmAdmin,
   authorizeAdmin,
-  upload.single("image"),
+  upload.array("images", 4),
   createNews,
 );
 
@@ -31,7 +31,7 @@ newsRouter.patch(
   "/update/:id",
   confirmAdmin,
   authorizeAdmin,
-  upload.single("image"),
+  upload.array("images", 4),
   updateNews,
 );
 

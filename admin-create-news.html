@@ -161,22 +161,22 @@
                   </div>
 
                   <div class="form-group">
-                    <label for="article-image"
-                      >Featured Image URL <span>*</span></label
-                    >
+                    <label for="image-file">
+                      Article Images <span>*</span>
+                    </label>
 
                     <input
                       type="file"
-                      name="image"
+                      name="images"
                       id="image-file"
                       accept="image/jpeg, image/png, image/webp"
                       required
+                      multiple
                     />
-
-                    <small>
-                      Enter the URL of the image you want displayed with this
-                      article.
-                    </small>
+                    <div id="existing-images"></div>
+                    <small
+                      >Select between 1 and 4 images for this article.</small
+                    >
                   </div>
 
                   <div class="form-group">
@@ -245,7 +245,11 @@
 
                 <div class="publish-divider"></div>
 
-                <button type="submit" class="publish-btn">
+                <button
+                  type="submit"
+                  class="publish-btn"
+                  id="submit-article-btn"
+                >
                   <i class="fa-solid fa-paper-plane"></i>
                   Publish Article
                 </button>
