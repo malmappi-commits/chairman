@@ -20,10 +20,12 @@ function getCloudinaryPublicId(imageUrl) {
 async function uploadImage(req, res) {
   try {
     const info = req.body;
-    if (!req.file) {
-      return res.status(400).json({ message: "Image is required" });
+    if (!req.files || req.files.length < 1 || req.files.length > 4) {
+      return res
+        .status(400)
+        .json({ message: "Between 1 and 4 images are required" });
     }
-    const mainInfo = { ...info, image: req.file.path };
+    const mainInfo = { ...info, image: req.files.map((file) => file.path) };
     const uploadInfo = await Gallery.create(mainInfo);
     res.status(201).json({ uploadInfo });
   } catch (error) {
@@ -51,8 +53,8 @@ export async function updateImage(req, res) {
 
     const updates = { ...req.body };
 
-    if (req.file) {
-      updates.image = req.file.path;
+    if (req.files && req.files.length > 0) {
+      updates.image = req.files.map((file) => file.path);
     }
 
     const updatedImage = await Gallery.findByIdAndUpdate(
@@ -62,12 +64,16 @@ export async function updateImage(req, res) {
     );
 
     // Delete the previous Cloudinary image if a replacement was uploaded
-    if (req.file && existingImage.image) {
-      try {
-        const oldPublicId = getCloudinaryPublicId(existingImage.image);
-        await cloudinary.uploader.destroy(oldPublicId);
-      } catch (cloudinaryError) {
-        console.error("Old image cleanup error:", cloudinaryError);
+    if (req.files && req.files.length > 0 && existingImage.image) {
+      for (const oldImageUrl of existingImage.image) {
+        try {
+          const oldPublicId = getCloudinaryPublicId(oldImageUrl);
+          if (oldPublicId) {
+            await cloudinary.uploader.destroy(oldPublicId);
+          }
+        } catch (cloudinaryError) {
+          console.error("Old image cleanup error:", cloudinaryError);
+        }
       }
     }
 
@@ -90,8 +96,16 @@ export async function deleteImage(req, res) {
     }
 
     // Delete the actual image from Cloudinary
-    const publicId = getCloudinaryPublicId(image.image);
-    await cloudinary.uploader.destroy(publicId);
+    for (const imageUrl of image.image) {
+      try {
+        const publicId = getCloudinaryPublicId(imageUrl);
+        if (publicId) {
+          await cloudinary.uploader.destroy(publicId);
+        }
+      } catch (cloudinaryError) {
+        console.error("Cloudinary deletion error:", cloudinaryError);
+      }
+    }
 
     // Delete its MongoDB record
     await Gallery.findByIdAndDelete(req.params.id);

@@ -1,9 +1,15 @@
 import mongoose from "mongoose";
-const newsMongoose = mongoose.Schema(
+const gallerySchema = mongoose.Schema(
   {
     image: {
-      type: String,
+      type: [String],
       required: true,
+      validate: {
+        validator: function (images) {
+          return images.length >= 1 && images.length <= 4;
+        },
+        message: "Please upload between 1 and 4 images.",
+      },
     },
     title: {
       type: String,
@@ -25,5 +31,5 @@ const newsMongoose = mongoose.Schema(
   },
   { timestamps: true },
 );
-const Gallery = mongoose.model("Gallery", newsMongoose);
+const Gallery = mongoose.model("Gallery", gallerySchema);
 export default Gallery;

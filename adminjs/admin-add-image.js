@@ -1,6 +1,5 @@
 const imageInput = document.querySelector("#image-file");
 const imagePreview = document.querySelector("#image-preview");
-const img = imagePreview.querySelector("img");
 const removeImage = document.querySelector("#remove-image");
 const imageForm = document.querySelector("#add-image-form");
 
@@ -44,7 +43,12 @@ async function loadImage() {
     document.querySelector("#image-description").value =
       selectedImage.description;
 
-    img.src = selectedImage.image;
+    for (const imagePath of selectedImage.image) {
+      const imageElement = document.createElement("img");
+      imageElement.src = imagePath;
+      imageElement.alt = "Selected photograph";
+      imagePreview.appendChild(imageElement);
+    }
     imagePreview.hidden = false;
 
     imageInput.required = false;
@@ -62,34 +66,53 @@ async function loadImage() {
     window.location.href = "admin-gallery.html";
   }
 }
-
+const previewUrls = [];
 // IMAGE PREVIEW
 imageInput.addEventListener("change", () => {
-  if (imageUrl) URL.revokeObjectURL(imageUrl);
-  imageUrl = "";
+  for (const url of previewUrls) {
+    URL.revokeObjectURL(url);
+  }
 
-  const image = imageInput.files[0];
-  if (!image) return;
-
-  if (!["image/jpeg", "image/png", "image/webp"].includes(image.type)) {
-    alert("Please select a JPEG, PNG or WEBP image.");
+  previewUrls.length = 0;
+  imagePreview.innerHTML = "";
+  if (imageInput.files.length > 4) {
+    alert("You can upload a maximum of 4 images.");
     imageInput.value = "";
     return;
   }
+  for (const file of imageInput.files) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      imagePreview.innerHTML = "";
 
-  imageUrl = URL.createObjectURL(image);
-  img.src = imageUrl;
+      for (const url of previewUrls) {
+        URL.revokeObjectURL(url);
+      }
+
+      previewUrls.length = 0;
+      alert("Please select JPEG, PNG or WEBP images.");
+      imageInput.value = "";
+      return;
+    }
+    const img = document.createElement("img");
+    const url = URL.createObjectURL(file);
+    img.src = url;
+    img.alt = "Selected photograph";
+    imagePreview.appendChild(img);
+    previewUrls.push(url);
+  }
   imagePreview.hidden = false;
 });
 
 // REMOVE IMAGE PREVIEW
 removeImage.addEventListener("click", () => {
-  img.src = "";
+  imagePreview.innerHTML = "";
   imagePreview.hidden = true;
   imageInput.value = "";
 
-  if (imageUrl) URL.revokeObjectURL(imageUrl);
-  imageUrl = "";
+  for (const url of previewUrls) {
+    URL.revokeObjectURL(url);
+  }
+  previewUrls.length = 0;
 });
 
 // CREATE OR UPDATE IMAGE
