@@ -383,19 +383,23 @@ textarea {
 
 /* IMAGE PREVIEW */
 
-.image-preview {
+.preview-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 150px));
+  gap: 12px;
   margin-top: 15px;
 }
 
-.image-preview img {
-  display: block;
+.preview-images img {
   width: 100%;
-  max-height: 300px;
+  height: 100%;
   object-fit: contain;
   background: #f1f3f5;
   border-radius: 4px;
 }
-
+.image-preview[hidden] {
+  display: none !important;
+}
 .image-preview button {
   display: flex;
   align-items: center;

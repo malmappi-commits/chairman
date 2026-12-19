@@ -2,6 +2,7 @@ const imageInput = document.querySelector("#image-file");
 const imagePreview = document.querySelector("#image-preview");
 const removeImage = document.querySelector("#remove-image");
 const imageForm = document.querySelector("#add-image-form");
+const previewImages = document.querySelector("#preview-images");
 
 const adminToken = localStorage.getItem("adminToken");
 const params = new URLSearchParams(window.location.search);
@@ -10,7 +11,6 @@ const imageId = params.get("id");
 const submitButton = imageForm.querySelector('button[type="submit"]');
 const pageHeading = document.querySelector(".topbar h2");
 const mainHeading = document.querySelector(".page-intro h1");
-
 let imageUrl = "";
 
 // LOAD IMAGE FOR EDITING
@@ -47,7 +47,7 @@ async function loadImage() {
       const imageElement = document.createElement("img");
       imageElement.src = imagePath;
       imageElement.alt = "Selected photograph";
-      imagePreview.appendChild(imageElement);
+      previewImages.appendChild(imageElement);
     }
     imagePreview.hidden = false;
 
@@ -74,7 +74,7 @@ imageInput.addEventListener("change", () => {
   }
 
   previewUrls.length = 0;
-  imagePreview.innerHTML = "";
+  previewImages.innerHTML = "";
   if (imageInput.files.length > 4) {
     alert("You can upload a maximum of 4 images.");
     imageInput.value = "";
@@ -82,7 +82,7 @@ imageInput.addEventListener("change", () => {
   }
   for (const file of imageInput.files) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      imagePreview.innerHTML = "";
+      previewImages.innerHTML = "";
 
       for (const url of previewUrls) {
         URL.revokeObjectURL(url);
@@ -97,7 +97,7 @@ imageInput.addEventListener("change", () => {
     const url = URL.createObjectURL(file);
     img.src = url;
     img.alt = "Selected photograph";
-    imagePreview.appendChild(img);
+    previewImages.appendChild(img);
     previewUrls.push(url);
   }
   imagePreview.hidden = false;
@@ -105,7 +105,7 @@ imageInput.addEventListener("change", () => {
 
 // REMOVE IMAGE PREVIEW
 removeImage.addEventListener("click", () => {
-  imagePreview.innerHTML = "";
+  previewImages.innerHTML = "";
   imagePreview.hidden = true;
   imageInput.value = "";
 

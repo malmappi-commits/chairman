@@ -17,7 +17,7 @@ galleryRouter.post(
   "/uploadimage",
   confirmAdmin,
   authorizeAdmin,
-  upload.array("image", 4),
+  upload.array("images", 4),
   uploadImage,
 );
 
@@ -29,7 +29,7 @@ galleryRouter.patch(
   "/updateimage/:id",
   confirmAdmin,
   authorizeAdmin,
-  upload.array("image", 4),
+  upload.array("images", 4),
   updateImage,
 );
 
