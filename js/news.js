@@ -13,7 +13,7 @@ async function fetchNews() {
     innerInfo += `<article class="news-card" data-category="${article.category.toLowerCase().replaceAll(" ", "-")}">
               <div class="news-card-image">
                 <img
-                  src="${article.image}"
+                  src="${article.image[0]}"
                   alt="Official government activity"
                 />
               </div>

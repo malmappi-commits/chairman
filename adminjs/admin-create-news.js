@@ -87,3 +87,23 @@ articleForm.addEventListener("submit", async (e) => {
     }
   }
 });
+const previewUrls = [];
+
+imageInput.addEventListener("change", () => {
+  const selectedFiles = imageInput.files;
+  for (const img of previewUrls) {
+    URL.revokeObjectURL(img); // Clean up the old object URL
+  }
+  previewUrls.length = 0;
+  existingImages.innerHTML = "";
+
+  for (const file of selectedFiles) {
+    const imgElement = document.createElement("img");
+    const imageUrl = URL.createObjectURL(file);
+    previewUrls.push(imageUrl);
+    imgElement.src = imageUrl;
+    imgElement.alt = "Selected Article Image";
+    imgElement.classList.add("existing-article-image");
+    existingImages.appendChild(imgElement);
+  }
+});
