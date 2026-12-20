@@ -23,7 +23,7 @@ achievementRouter.post(
   "/create",
   confirmAdmin,
   authorizeAdmin,
-  upload.array("image", 4),
+  upload.array("images", 4),
   createAchievement,
 );
 
@@ -31,7 +31,7 @@ achievementRouter.patch(
   "/update/:id",
   confirmAdmin,
   authorizeAdmin,
-  upload.array("image", 4),
+  upload.array("images", 4),
   updateAchievement,
 );
 

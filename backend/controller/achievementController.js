@@ -3,13 +3,15 @@ import Achievement from "../models/achievement.js";
 // Create achievement
 export async function createAchievement(req, res) {
   try {
-    if (!req.file) {
-      return res.status(400).json({ message: "Achievement image is required" });
+    if (!req.files || req.files.length === 0) {
+      return res
+        .status(400)
+        .json({ message: "At least one achievement image is required" });
     }
 
     const achievementData = {
       ...req.body,
-      image: req.file.path,
+      image: req.files.map((file) => file.path),
     };
 
     const achievement = await Achievement.create(achievementData);
@@ -56,8 +58,8 @@ export async function updateAchievement(req, res) {
   try {
     const updates = { ...req.body };
 
-    if (req.file) {
-      updates.image = req.file.path;
+    if (req.files && req.files.length > 0) {
+      updates.image = req.files.map((file) => file.path);
     }
 
     const achievement = await Achievement.findByIdAndUpdate(

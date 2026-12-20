@@ -193,16 +193,26 @@
 
               <!-- IMAGE SECTION -->
               <div class="form-group">
-                <label for="achievement-image">Achievement Image</label>
+                <label for="achievement-image">Achievement Images</label>
 
                 <input
                   type="file"
                   id="achievement-image"
-                  name="image"
-                  accept="image/png, image/jpeg, image/webp"
+                  name="images"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
                 />
 
-                <small>Select a JPG, PNG or WEBP image.</small>
+                <small>Select between 1 and 4 JPG, PNG or WEBP images.</small>
+
+                <div class="image-preview" id="image-preview" hidden>
+                  <div class="preview-images" id="preview-images"></div>
+
+                  <button type="button" id="remove-image">
+                    <i class="fa-solid fa-xmark"></i>
+                    Remove images
+                  </button>
+                </div>
               </div>
 
               <!-- PUBLISHING -->

@@ -73,7 +73,7 @@ function displayGallery() {
     content += `
       <article class="gallery-card">
         <div class="image-wrapper">
-          <img src="${image.image}" alt="${image.title}" />
+          <img src="${image.image[0]}" alt="${image.title}" />
           <span class="image-category">${image.category}</span>
         </div>
 
