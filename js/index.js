@@ -16,7 +16,7 @@ async function fetchNews() {
         <article class="news-card">
             <div class="news-image">
               <img
-                src="${article.image}"
+                src="${article.image[0]}"
                 alt="Community development event"
               />
             </div>

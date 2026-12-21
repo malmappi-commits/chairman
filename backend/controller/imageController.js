@@ -118,3 +118,23 @@ export async function deleteImage(req, res) {
     return res.status(500).json({ message: error.message });
   }
 }
+
+export async function getSingleImage(req, res) {
+  try {
+    const imageInfo = await Gallery.findById(req.params.id);
+
+    if (!imageInfo) {
+      return res.status(404).json({
+        message: "Gallery item not found",
+      });
+    }
+
+    return res.status(200).json({ imageInfo });
+  } catch (error) {
+    console.error("Get single gallery item error:", error);
+
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+}

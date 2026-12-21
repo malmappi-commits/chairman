@@ -2,6 +2,7 @@ import express from "express";
 
 import uploadImage, {
   getImage,
+  getSingleImage,
   updateImage,
   deleteImage,
 } from "../controller/imageController.js";
@@ -24,6 +25,8 @@ galleryRouter.post(
 // GET ALL IMAGES
 galleryRouter.get("/getimage", getImage);
 
+// GET SINGLE GALLERY ITEM
+galleryRouter.get("/getimage/:id", getSingleImage);
 // UPDATE IMAGE
 galleryRouter.patch(
   "/updateimage/:id",

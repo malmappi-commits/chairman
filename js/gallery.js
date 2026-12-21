@@ -54,13 +54,19 @@ function displayedImages() {
   let innerContent = "";
 
   displayedImages.forEach((card) => {
-    innerContent += `<div class="gallery-item" data-category="${card.category.toLowerCase().replaceAll(" ", "-")}">
-      <img src="${card.image}" alt="Official community event" />
+    innerContent += `
+    <a href="gallery-details.html?id=${card._id}" class="gallery-item"
+      data-category="${card.category.toLowerCase().replaceAll(" ", "-")}">
+
+      <img src="${card.image[0]}" alt="${card.title}" />
+
       <div class="gallery-overlay">
         <span>${card.category}</span>
-        <h3>${card.description}</h3>
+        <h3>${card.title}</h3>
       </div>
-    </div>`;
+
+    </a>
+  `;
   });
 
   imageDisplay.innerHTML = innerContent;

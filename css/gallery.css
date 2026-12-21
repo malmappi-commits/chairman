@@ -214,3 +214,8 @@
   color: #fff;
   border-color: #1c0d61;
 }
+.gallery-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
